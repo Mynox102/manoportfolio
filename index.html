@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANO — Monteur Vidéo & Motion Designer</title>
+  <meta name="description" content="MANO — Monteur vidéo & motion designer. Je transforme l'autorité d'un message en vidéo. Formats courts, livraison 48h." />
+  <meta property="og:title" content="MANO — Monteur Vidéo & Motion Designer" />
+  <meta property="og:description" content="Je transforme l'autorité d'un message en vidéo. Formats courts face caméra • 30–60s • Livraison 48h." />
+  <meta property="og:type" content="website" />
+
+  <!-- ─── VARIABLES ──────────────────────────────────────────── -->
+  <script>
+    const CONFIG = {
+      SHOWREEL_ID:   "V3n02Jdlqs0",
+      PROJECT1_ID:   "dauJPkgWr_w",
+      PROJECT2_ID:   "PROJECT2_ID",
+      CALENDLY_URL:  "https://calendly.com/manomonteur/30min",
+      EMAIL:         "manomonteur@gmail.com",
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       RESET & ROOT
+    ═══════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #FAFAF7;
+      --ink:       #0E0E10;
+      --ink-soft:  #3A3A3E;
+      --orange:    #FF5A1F;
+      --orange-lt: #FF7A45;
+      --orange-xs: #FFF0E9;
+      --white:     #FFFFFF;
+      --line:      rgba(14,14,16,.10);
+      --ff-serif:  'Playfair Display', Georgia, serif;
+      --ff-sans:   'Sora', sans-serif;
+      --ease:      cubic-bezier(.22,1,.36,1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--ff-sans);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* grain overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 9999;
+      pointer-events: none;
+      opacity: .018;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ═══════════════════════════════════════════════════════
+       UTILS
+    ═══════════════════════════════════════════════════════ */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .sr-only { position: absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+
+    /* fade-in on scroll */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: .1s; }
+    .reveal-d2 { transition-delay: .2s; }
+    .reveal-d3 { transition-delay: .3s; }
+    .reveal-d4 { transition-delay: .4s; }
+
+    /* pill button */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border-radius: 100px;
+      font-family: var(--ff-sans); font-size: .9rem; font-weight: 600;
+      letter-spacing: .02em; cursor: pointer; border: none;
+      transition: transform .25s var(--ease), background .25s, box-shadow .25s;
+    }
+    .btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .btn-primary {
+      background: var(--orange); color: var(--white);
+      box-shadow: 0 4px 18px rgba(255,90,31,.28);
+    }
+    .btn-primary:hover { background: var(--orange-lt); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,90,31,.36); }
+    .btn-outline {
+      background: transparent; color: var(--ink);
+      border: 1.5px solid var(--line);
+    }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+    .btn-white {
+      background: var(--white); color: var(--ink);
+      box-shadow: 0 2px 12px rgba(0,0,0,.10);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.16); }
+
+    /* section label */
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .7rem; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 20px;
+    }
+    .section-label::before {
+      content: ''; width: 28px; height: 1px; background: var(--orange);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       HEADER
+    ═══════════════════════════════════════════════════════ */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 18px 0;
+      transition: background .4s, backdrop-filter .4s, box-shadow .4s;
+    }
+    #header.scrolled {
+      background: rgba(250,250,247,.88);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 var(--line);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .logo {
+      font-family: var(--ff-serif); font-style: italic; font-weight: 700;
+      font-size: 1.45rem; letter-spacing: -.01em; color: var(--ink);
+    }
+    .logo span { color: var(--orange); }
+
+    nav { display: flex; gap: 32px; }
+    nav a {
+      font-size: .82rem; font-weight: 500; letter-spacing: .04em;
+      color: var(--ink-soft);
+      position: relative; padding: 4px 0;
+      transition: color .2s;
+    }
+    nav a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+      background: var(--orange); transition: width .3s var(--ease);
+    }
+    nav a:hover { color: var(--ink); }
+    nav a:hover::after { width: 100%; }
+
+    .header-cta { display: flex; align-items: center; gap: 14px; }
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .burger span { width: 22px; height: 1.5px; background: var(--ink); transition: .3s; }
+
+    /* mobile nav */
+    @media (max-width: 900px) {
+      nav { display: none; position: fixed; inset: 0; top: 64px; background: var(--bg); flex-direction: column; align-items: center; justify-content: center; gap: 36px; z-index: 999; }
+      nav.open { display: flex; }
+      nav a { font-size: 1.1rem; }
+      .header-cta .btn-outline { display: none; }
+      .burger { display: flex; }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════ */
+    #hero {
+      min-height: 100svh;
+      display: flex; align-items: center;
+      background: var(--ink);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* subtle bg texture word */
+    .hero-bg-word {
+      position: absolute; z-index: 0;
+      left: -2vw; top: 50%; transform: translateY(-50%);
+      font-family: var(--ff-serif); font-style: italic; font-weight: 700;
+      font-size: clamp(80px, 16vw, 220px);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,90,31,.10);
+      letter-spacing: -.03em;
+      pointer-events: none; user-select: none;
+      white-space: nowrap;
+      animation: wordFloat 9s ease-in-out infinite;
+    }
+    @keyframes wordFloat { 0%,100%{transform:translateY(-50%)} 50%{transform:translateY(-53%)} }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 1160px; margin: 0 auto;
+      padding: 120px 24px 80px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 60px;
+      align-items: center;
+    }
+
+    /* ── left col ── */
+    .hero-content { display: flex; flex-direction: column; }
+
+    .hero-eyebrow {
+      font-size: .72rem; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 22px;
+      display: flex; align-items: center; gap: 12px;
+      animation: fadeSlide .8s var(--ease) both;
+    }
+    .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--orange); }
+
+    .hero-h1 {
+      font-family: var(--ff-serif); font-style: italic; font-weight: 700;
+      font-size: clamp(2.6rem, 5.5vw, 5.2rem);
+      line-height: 1.04; letter-spacing: -.02em;
+      color: var(--white);
+      animation: fadeSlide .9s .1s var(--ease) both;
+    }
+    .hero-h1 .normal { font-style: normal; font-weight: 300; font-size: .7em; display: block; letter-spacing: -.01em; }
+
+    .hero-sub {
+      margin-top: 24px;
+      font-size: .82rem; font-weight: 400; letter-spacing: .06em;
+      color: rgba(255,255,255,.50);
+      line-height: 1.8;
+      animation: fadeSlide .9s .2s var(--ease) both;
+    }
+    .hero-sub strong { color: rgba(255,255,255,.85); font-weight: 500; }
+
+    .hero-btns {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px;
+      animation: fadeSlide .9s .3s var(--ease) both;
+    }
+
+    /* ── right col : short phone frame ── */
+    .hero-video-col {
+      animation: fadeSlide 1s .25s var(--ease) both;
+      flex-shrink: 0;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 280px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #111;
+      box-shadow:
+        0 0 0 2px rgba(255,255,255,.08),
+        0 40px 80px rgba(0,0,0,.55),
+        0 8px 20px rgba(255,90,31,.12);
+      aspect-ratio: 9/16;
+    }
+
+    .phone-frame iframe {
+      width: 100%; height: 100%;
+      border: none; display: block;
+      pointer-events: none;
+    }
+
+    /* orange glow behind phone */
+    .phone-glow {
+      position: absolute;
+      width: 320px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(255,90,31,.22) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      pointer-events: none; z-index: 0;
+    }
+
+    .sound-btn {
+      margin-top: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.6); font-family: var(--ff-sans); font-size: .74rem; font-weight: 500;
+      padding: 7px 16px; border-radius: 100px; cursor: pointer;
+      transition: background .25s, color .25s;
+      width: 100%;
+    }
+    .sound-btn:hover { background: rgba(255,255,255,.12); color: var(--white); }
+    .sound-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    @keyframes fadeSlide { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+
+    /* hero responsive */
+    @media(max-width:860px){
+      .hero-inner {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 48px;
+        padding-top: 110px;
+      }
+      .hero-eyebrow { justify-content: center; }
+      .hero-btns { justify-content: center; }
+      .hero-bg-word { display: none; }
+      .phone-frame { width: 220px; }
+      .phone-glow { width: 260px; height: 320px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       SECTION BASE
+    ═══════════════════════════════════════════════════════ */
+    section { padding: 110px 0; }
+    section + section { border-top: 1px solid var(--line); }
+
+    /* ═══════════════════════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════════════════════ */
+    #services .section-header { margin-bottom: 60px; max-width: 680px; }
+    .services-title {
+      font-family: var(--ff-serif); font-style: italic; font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em;
+    }
+    .services-sub { margin-top: 16px; color: var(--ink-soft); font-size: 1rem; font-weight: 300; }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    @media(max-width:700px){ .services-grid { grid-template-columns: 1fr; } }
+
+    .service-card {
+      padding: 44px 36px;
+      background: var(--white);
+      position: relative; overflow: hidden;
+      transition: background .3s;
+    }
+    .service-card:first-child { border-radius: 16px 0 0 16px; }
+    .service-card:last-child  { border-radius: 0 16px 16px 0; }
+    @media(max-width:700px){
+      .service-card:first-child { border-radius: 16px 16px 0 0; }
+      .service-card:last-child  { border-radius: 0 0 16px 16px; }
+    }
+    .service-card::after {
+      content: ''; position: absolute; bottom: 0; left: 36px; right: 36px;
+      height: 2px; background: var(--orange);
+      transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+    }
+    .service-card:hover { background: #FCFCFA; }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-icon {
+      width: 44px; height: 44px; margin-bottom: 24px;
+      color: var(--orange);
+    }
+    .service-card h3 {
+      font-family: var(--ff-serif); font-style: italic; font-size: 1.25rem;
+      font-weight: 700; margin-bottom: 10px; letter-spacing: -.01em;
+    }
+    .service-card p { font-size: .88rem; color: var(--ink-soft); font-weight: 300; line-height: 1.65; }
+
+    /* ═══════════════════════════════════════════════════════
+       PROJETS
+    ═══════════════════════════════════════════════════════ */
+    #projets .section-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 50px; flex-wrap: wrap; }
+    .projets-title {
+      font-family: var(--ff-serif); font-style: italic; font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em;
+    }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    @media(max-width:700px){ .projects-grid { grid-template-columns: 1fr; } }
+
+    .project-card {
+      border-radius: 16px; overflow: hidden; background: var(--white);
+      box-shadow: 0 2px 20px rgba(0,0,0,.06);
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+
+    .project-thumb {
+      aspect-ratio: 16/9; background: #E8E8E4;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .project-thumb-placeholder {
+      font-family: var(--ff-serif); font-style: italic; font-size: 2rem;
+      color: rgba(14,14,16,.12); pointer-events: none; user-select: none;
+    }
+    .project-thumb-overlay {
+      position: absolute; inset: 0;
+      background: rgba(14,14,16,.45);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .3s;
+    }
+    .project-card:hover .project-thumb-overlay { opacity: 1; }
+    .play-circle {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: var(--white); display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,.2);
+    }
+    .play-circle svg { width: 22px; height: 22px; fill: var(--ink); margin-left: 3px; }
+
+    .project-info { padding: 28px 32px 32px; }
+    .project-info h3 {
+      font-family: var(--ff-serif); font-style: italic; font-weight: 700;
+      font-size: 1.45rem; letter-spacing: -.01em; margin-bottom: 8px;
+    }
+    .project-info p { font-size: .85rem; color: var(--ink-soft); margin-bottom: 20px; font-weight: 300; }
+
+    /* ═══════════════════════════════════════════════════════
+       PROCESS
+    ═══════════════════════════════════════════════════════ */
+    #process { background: var(--ink); color: var(--white); }
+    #process .section-label { color: var(--orange); }
+    #process .section-label::before { background: var(--orange); }
+    .process-title {
+      font-family: var(--ff-serif); font-style: italic; font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em;
+      margin-bottom: 70px; max-width: 520px;
+    }
+
+    .timeline {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 0; position: relative;
+    }
+    .timeline::before {
+      content: ''; position: absolute;
+      top: 20px; left: calc(10% + 0px); right: calc(10% + 0px);
+      height: 1px; background: rgba(255,255,255,.14);
+      z-index: 0;
+    }
+
+    @media(max-width:860px){
+      .timeline { grid-template-columns: 1fr; gap: 0; }
+      .timeline::before { display: none; }
+    }
+
+    .step {
+      position: relative; padding: 0 20px 0 0; z-index: 1;
+    }
+    @media(max-width:860px){
+      .step { display: flex; gap: 24px; padding: 0 0 40px; }
+    }
+
+    .step-num-wrap { display: flex; align-items: center; margin-bottom: 28px; }
+    @media(max-width:860px){ .step-num-wrap { margin-bottom: 0; flex-shrink: 0; flex-direction: column; align-items: center; gap: 0; } }
+    .step-dot {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--ink); border: 1.5px solid rgba(255,255,255,.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .72rem; font-weight: 600; letter-spacing: .04em;
+      color: var(--orange); flex-shrink: 0;
+      transition: background .3s, border-color .3s;
+    }
+    .step:hover .step-dot { background: var(--orange); border-color: var(--orange); color: var(--white); }
+
+    /* arrow connector */
+    .step-arrow {
+      flex: 1; height: 1px; background: rgba(255,255,255,.12);
+      position: relative; margin: 0 -1px;
+      display: flex; align-items: center;
+    }
+    .step-arrow::after {
+      content: ''; position: absolute; right: 0;
+      border: 5px solid transparent; border-left: 7px solid rgba(255,255,255,.22);
+      top: 50%; transform: translateY(-50%);
+    }
+    @media(max-width:860px){ .step-arrow { display: none; } }
+    .step:last-child .step-arrow { display: none; }
+
+    .step-body { padding-top: 4px; }
+    @media(max-width:860px){ .step-num-wrap { margin-right: 0; } .step-body { padding-top: 0; } }
+
+    .step h4 {
+      font-size: .92rem; font-weight: 600; margin-bottom: 6px;
+      color: rgba(255,255,255,.95);
+    }
+    .step p { font-size: .8rem; color: rgba(255,255,255,.42); font-weight: 300; line-height: 1.6; }
+
+    .process-note {
+      margin-top: 60px; padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      font-size: .78rem; color: rgba(255,255,255,.38); font-style: italic;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .process-note::before { content: '↗'; font-style: normal; color: var(--orange); }
+
+    /* ═══════════════════════════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════════════════════════ */
+    #about .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    @media(max-width:820px){ #about .about-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+    .about-photo-wrap {
+      position: relative; aspect-ratio: 4/5;
+    }
+    .about-shape {
+      position: absolute;
+      width: 72%; height: 72%; bottom: -20px; right: -20px;
+      background: var(--orange); border-radius: 4px; z-index: 0;
+      opacity: .18;
+    }
+    .about-shape-2 {
+      position: absolute;
+      width: 72%; height: 72%; bottom: -8px; right: -8px;
+      border: 1.5px solid var(--orange); border-radius: 4px; z-index: 0;
+      opacity: .35;
+    }
+    .about-photo {
+      position: relative; z-index: 1;
+      width: 85%; aspect-ratio: 4/5;
+      background: #D8D8D2; border-radius: 4px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-photo-placeholder { font-family: var(--ff-serif); font-style: italic; font-size: 1.2rem; color: rgba(14,14,16,.22); }
+
+    .about-text .about-title {
+      font-family: var(--ff-serif); font-style: italic; font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em;
+      margin-bottom: 28px;
+    }
+    .about-text p { font-size: .92rem; color: var(--ink-soft); font-weight: 300; line-height: 1.8; margin-bottom: 18px; }
+    .about-text p:last-of-type { margin-bottom: 28px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .chip {
+      padding: 7px 18px; border-radius: 100px;
+      font-size: .76rem; font-weight: 600; letter-spacing: .06em;
+      border: 1.5px solid var(--orange); color: var(--orange);
+      background: var(--orange-xs);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════════════════ */
+    #contact .contact-grid {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: start;
+    }
+    @media(max-width:820px){ #contact .contact-grid { grid-template-columns: 1fr; gap: 60px; } }
+
+    .contact-title {
+      font-family: var(--ff-serif); font-style: italic; font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em;
+      margin-bottom: 36px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: .76rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: var(--white); border: 1.5px solid var(--line);
+      border-radius: 10px; font-family: var(--ff-sans); font-size: .9rem; color: var(--ink);
+      transition: border-color .25s;
+      outline: none;
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--orange); }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #AEAEAD; }
+
+    .form-success {
+      display: none; padding: 18px 22px; background: var(--orange-xs);
+      border: 1.5px solid rgba(255,90,31,.25); border-radius: 10px;
+      color: var(--orange); font-size: .9rem; font-weight: 500; margin-top: 16px;
+    }
+
+    .contact-right { display: flex; flex-direction: column; gap: 36px; }
+
+    .contact-block h4 { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 12px; }
+
+    .email-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .email-link { font-family: var(--ff-serif); font-style: italic; font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; color: var(--orange); transition: opacity .2s; }
+    .email-link:hover { opacity: .75; }
+    .copy-btn {
+      padding: 6px 14px; border-radius: 100px; background: var(--orange-xs);
+      border: 1px solid rgba(255,90,31,.25); font-size: .72rem; font-weight: 600;
+      color: var(--orange); cursor: pointer; transition: background .2s;
+    }
+    .copy-btn:hover { background: rgba(255,90,31,.18); }
+
+    .socials { display: flex; gap: 12px; }
+    .social-link {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1.5px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color .25s, background .25s, transform .25s;
+    }
+    .social-link:hover { border-color: var(--orange); background: var(--orange-xs); transform: translateY(-2px); }
+    .social-link svg { width: 18px; height: 18px; fill: var(--ink-soft); transition: fill .25s; }
+    .social-link:hover svg { fill: var(--orange); }
+
+    .calendly-block {
+      padding: 32px; background: var(--ink); border-radius: 16px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .calendly-block h3 {
+      font-family: var(--ff-serif); font-style: italic; font-size: 1.4rem; font-weight: 700;
+      color: var(--white); line-height: 1.2; letter-spacing: -.01em;
+    }
+    .calendly-block p { font-size: .83rem; color: rgba(255,255,255,.45); font-weight: 300; }
+
+    /* ═══════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════ */
+    footer {
+      padding: 32px 0; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    footer .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; width: 100%; }
+    .footer-logo { font-family: var(--ff-serif); font-style: italic; font-weight: 700; font-size: 1.1rem; }
+    .footer-logo span { color: var(--orange); }
+    .footer-copy { font-size: .76rem; color: var(--ink-soft); font-weight: 300; }
+
+    /* ═══════════════════════════════════════════════════════
+       RESPONSIVE TWEAKS
+    ═══════════════════════════════════════════════════════ */
+    @media(max-width:640px){
+      section { padding: 80px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HEADER ─────────────────────────────────────────── -->
+  <header id="header" role="banner">
+    <div class="container header-inner">
+      <a href="#hero" class="logo">MAN<span>O</span></a>
+
+      <nav id="nav" aria-label="Navigation principale">
+        <a href="#services">Services</a>
+        <a href="#projets">Projets</a>
+        <a href="#process">Process</a>
+        <a href="#about">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-cta">
+        <a href="#contact" class="btn btn-outline">Travaillons ensemble</a>
+        <a id="header-calendly" href="#" class="btn btn-primary" target="_blank" rel="noopener">Réserver un appel</a>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── HERO ──────────────────────────────────────────── -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-bg-word" aria-hidden="true">AUTORITÉ</div>
+
+    <div class="hero-inner">
+      <!-- left: text -->
+      <div class="hero-content">
+        <p class="hero-eyebrow">Monteur vidéo · Motion designer</p>
+
+        <h1 class="hero-h1">
+          <em>Je transforme</em>
+          <span class="normal">l'autorité d'un message<br>en vidéo.</span>
+        </h1>
+
+        <p class="hero-sub">
+          <strong>Formats courts face caméra</strong> &nbsp;·&nbsp; 30–60s<br>
+          Livraison 48h
+        </p>
+
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-primary">Travaillons ensemble</a>
+          <a id="hero-calendly" href="#" class="btn btn-outline" style="border-color:rgba(255,255,255,.25);color:#fff;" target="_blank" rel="noopener">Réserver un appel</a>
+        </div>
+      </div>
+
+      <!-- right: short in phone frame -->
+      <div class="hero-video-col">
+        <div style="position:relative;">
+          <div class="phone-glow"></div>
+          <div class="phone-frame" id="hero-video"></div>
+        </div>
+        <button class="sound-btn" id="soundBtn" aria-label="Activer le son">
+          <svg id="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <svg id="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          Son
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ─────────────────────────────────────── -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Ce que je fais</p>
+        <h2 class="services-title">Tu as un message.<br><em>Je le rends</em> plus crédible.</h2>
+        <p class="services-sub">Plus clair, plus premium — vidéo par vidéo.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- card 1 -->
+        <div class="service-card reveal reveal-d1">
+          <svg class="service-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <rect x="4" y="10" width="36" height="24" rx="2"/>
+            <line x1="12" y1="18" x2="32" y2="18"/>
+            <line x1="12" y1="23" x2="26" y2="23"/>
+          </svg>
+          <h3>Sous-titres premium</h3>
+          <p>Lisibles, rythmés, typographie propre. Les spectateurs restent — même sans son.</p>
+        </div>
+        <!-- card 2 -->
+        <div class="service-card reveal reveal-d2">
+          <svg class="service-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <path d="M8 34 L22 10 L36 34"/>
+            <line x1="13" y1="26" x2="31" y2="26"/>
+            <circle cx="22" cy="10" r="2.5" fill="currentColor" stroke="none"/>
+          </svg>
+          <h3>Motion design dynamique</h3>
+          <p>Callouts, titres animés, schémas, punch visuel. Chaque image renforce le message.</p>
+        </div>
+        <!-- card 3 -->
+        <div class="service-card reveal reveal-d3">
+          <svg class="service-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <circle cx="22" cy="22" r="14"/>
+            <polyline points="16,22 20,26 28,18"/>
+          </svg>
+          <h3>Sound design &amp; rythme</h3>
+          <p>Impact, énergie, montage qui retient. La vidéo se regarde jusqu'au bout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROJETS ───────────────────────────────────────── -->
+  <section id="projets">
+    <div class="container">
+      <div class="section-top">
+        <div class="reveal">
+          <p class="section-label">Projets</p>
+          <h2 class="projets-title"><em>Derniers</em><br>travaux</h2>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- project 1 -->
+        <div class="project-card reveal reveal-d1" id="proj1">
+          <div class="project-thumb">
+            <img src="projet1.png" alt="Projet 01" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+            <div class="project-thumb-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Projet 01</h3>
+            <p>Pub application de dev perso d'un ancien athlète de haut niveau</p>
+            <a class="btn btn-outline btn-sm" id="proj1-link" href="#" target="_blank" rel="noopener">Voir sur YouTube</a>
+          </div>
+        </div>
+        <!-- project 2 -->
+        <div class="project-card reveal reveal-d2" id="proj2">
+          <div class="project-thumb">
+            <img src="projet2.png" alt="Projet 01" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+            <div class="project-thumb-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Projet 02</h3>
+            <p>Motion design</p>
+            <a class="btn btn-outline btn-sm" id="proj2-link" href="#" target="_blank" rel="noopener">Voir sur YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROCESS ───────────────────────────────────────── -->
+  <section id="process">
+    <div class="container">
+      <p class="section-label reveal">Process</p>
+      <h2 class="process-title reveal reveal-d1">Simple.<br><em>Structuré.</em><br>Livré.</h2>
+
+      <div class="timeline">
+        <div class="step reveal reveal-d1">
+          <div class="step-num-wrap">
+            <div class="step-dot">01</div>
+            <div class="step-arrow"></div>
+          </div>
+          <div class="step-body">
+            <h4>Appel rapide</h4>
+            <p>10 min — vision, direction artistique, attentes.</p>
+          </div>
+        </div>
+
+        <div class="step reveal reveal-d2">
+          <div class="step-num-wrap">
+            <div class="step-dot">02</div>
+            <div class="step-arrow"></div>
+          </div>
+          <div class="step-body">
+            <h4>Envoi des rushs</h4>
+            <p>Tu m'envoies tes fichiers bruts, c'est tout.</p>
+          </div>
+        </div>
+
+        <div class="step reveal reveal-d3">
+          <div class="step-num-wrap">
+            <div class="step-dot">03</div>
+            <div class="step-arrow"></div>
+          </div>
+          <div class="step-body">
+            <h4>V1 en 48h</h4>
+            <p>Première version complète livrée en 48 heures.</p>
+          </div>
+        </div>
+
+        <div class="step reveal reveal-d4">
+          <div class="step-num-wrap">
+            <div class="step-dot">04</div>
+            <div class="step-arrow"></div>
+          </div>
+          <div class="step-body">
+            <h4>Retours (max 2)</h4>
+            <p>On affine ensemble jusqu'à la perfection.</p>
+          </div>
+        </div>
+
+        <div class="step reveal" style="transition-delay:.5s">
+          <div class="step-num-wrap">
+            <div class="step-dot">05</div>
+          </div>
+          <div class="step-body">
+            <h4>Finale en 24h</h4>
+            <p>Version finale exportée et prête à publier.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="process-note reveal">Livraison optimisée pour Reels / TikTok / Shorts.</p>
+    </div>
+  </section>
+
+  <!-- ─── À PROPOS ──────────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-photo-wrap reveal">
+          <div class="about-shape"></div>
+          <div class="about-shape-2"></div>
+          <div class="about-photo">
+             <img src="photo.png" alt="photo" style="width:100%;height:100%;object-fit:cover;" />
+          </div>
+        </div>
+
+        <div class="about-text">
+          <p class="section-label reveal">À propos</p>
+          <h2 class="about-title reveal reveal-d1"><em>Passionné.</em><br>Rigoureux.<br>Sur-mesure.</h2>
+          <p class="reveal reveal-d2">"Depuis petit, j'ai toujours aimé parler et faire des vidéos. Il y a deux ans, j'ai décidé d'en faire plus qu'une passion."</p>
+          <p class="reveal reveal-d2">"Ce qui me différencie : une discipline quotidienne et une passion sincère pour ce travail."</p>
+          <p class="reveal reveal-d3">"Chaque montage est sur mesure : je ne recycle pas des animations en changeant juste les couleurs. Je comprends tes besoins, tes ambitions et ta DA pour créer une vidéo qui renforce l'autorité et l'impact du message."</p>
+          <p class="reveal reveal-d3">"J'associe motion design dynamique + structure rigoureuse pour un rendu moderne, pro, réellement différenciant."</p>
+          <div class="chips reveal reveal-d4">
+            <span class="chip">Sur-mesure</span>
+            <span class="chip">Autorité</span>
+            <span class="chip">Dynamique</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ───────────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- form -->
+        <div>
+          <p class="section-label reveal">Contact</p>
+          <h2 class="contact-title reveal reveal-d1"><em>Parlons</em><br>de ton projet.</h2>
+
+          <form id="contact-form" novalidate class="reveal reveal-d2">
+            <div class="form-group">
+              <label for="name">Nom</label>
+              <input type="text" id="name" name="name" placeholder="Ton prénom et nom" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="ton@email.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="link">Lien vers contenu / chaîne</label>
+              <input type="url" id="link" name="link" placeholder="https://youtube.com/..." />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Dis-moi ce que tu fais, ton ambition…" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Envoyer →</button>
+            <div class="form-success" id="form-success" role="status">
+              ✓ Message envoyé ! Je reviens vers toi sous 24h.
+            </div>
+          </form>
+        </div>
+
+        <!-- right col -->
+        <div class="contact-right reveal reveal-d2">
+          <div class="contact-block">
+            <h4>Email direct</h4>
+            <div class="email-row">
+              <a id="email-link" href="#" class="email-link"></a>
+              <button class="copy-btn" id="copy-email">Copier</button>
+            </div>
+          </div>
+
+          
+
+          <div class="calendly-block">
+            <h3>Réserver<br>un appel</h3>
+            <p>10 min pour parler de ton projet et voir si on est complémentaires.</p>
+            <a id="cta-calendly" href="#" target="_blank" rel="noopener" class="btn btn-primary">Choisir un créneau →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────── -->
+  <footer role="contentinfo">
+    <div class="container">
+      <span class="footer-logo">MAN<span>O</span></span>
+      <p class="footer-copy">© <span id="year"></span> MANO — Monteur vidéo &amp; motion designer</p>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ───────────────────────────────────────── -->
+  <script>
+  (function(){
+    /* ── CONFIG injection ────────────────────────────── */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Calendly
+    const calBtns = [document.getElementById('header-calendly'), document.getElementById('hero-calendly'), document.getElementById('cta-calendly')];
+    calBtns.forEach(b => b && (b.href = CONFIG.CALENDLY_URL));
+
+    // Email
+    const emailEl   = document.getElementById('email-link');
+    const copyBtn   = document.getElementById('copy-email');
+    emailEl.href = 'mailto:' + CONFIG.EMAIL;
+    emailEl.textContent = CONFIG.EMAIL;
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(CONFIG.EMAIL).then(() => {
+        copyBtn.textContent = 'Copié ✓';
+        setTimeout(() => copyBtn.textContent = 'Copier', 2000);
+      });
+    });
+
+    
+
+    // Projects — Shorts links
+    document.getElementById('proj1-link').href = 'https://www.youtube.com/shorts/' + CONFIG.PROJECT1_ID;
+    document.getElementById('proj2-link').href = 'https://www.youtube.com/shorts/' + CONFIG.PROJECT2_ID;
+    document.getElementById('proj1').querySelector('.project-thumb').addEventListener('click', () => {
+      window.open('https://www.youtube.com/shorts/' + CONFIG.PROJECT1_ID, '_blank');
+    });
+    document.getElementById('proj2').querySelector('.project-thumb').addEventListener('click', () => {
+      window.open('https://www.youtube.com/shorts/' + CONFIG.PROJECT2_ID, '_blank');
+    });
+
+    /* ── Hero Short : thumbnail + play ──────────────── */
+    const videoWrap = document.getElementById('hero-video');
+    const shortUrl  = 'https://www.youtube.com/shorts/' + CONFIG.SHOWREEL_ID;
+    const thumbUrl  = 'https://img.youtube.com/vi/' + CONFIG.SHOWREEL_ID + '/maxresdefault.jpg';
+
+    videoWrap.style.cursor = 'pointer';
+    videoWrap.style.position = 'relative';
+    videoWrap.style.overflow = 'hidden';
+
+    // thumbnail
+    const thumb = document.createElement('img');
+    thumb.src = thumbUrl;
+    thumb.alt = 'Showreel MANO';
+    thumb.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+    videoWrap.appendChild(thumb);
+
+    // play overlay
+    const overlay = document.createElement('div');
+    overlay.style.cssText = `
+      position:absolute;inset:0;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:12px;
+      background:rgba(0,0,0,0.28);transition:background .25s;
+    `;
+    overlay.innerHTML = `
+      <div style="width:64px;height:64px;border-radius:50%;background:#fff;
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:0 4px 24px rgba(0,0,0,0.35);transition:transform .25s;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#0E0E10" style="margin-left:4px">
+          <path d="M5 3l14 9-14 9z"/>
+        </svg>
+      </div>
+      <span style="font-family:'Sora',sans-serif;font-size:.7rem;font-weight:600;
+        letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);">
+        Voir le short
+      </span>
+    `;
+    videoWrap.appendChild(overlay);
+
+    videoWrap.addEventListener('mouseenter', () => {
+      overlay.style.background = 'rgba(0,0,0,0.45)';
+      overlay.querySelector('div').style.transform = 'scale(1.08)';
+    });
+    videoWrap.addEventListener('mouseleave', () => {
+      overlay.style.background = 'rgba(0,0,0,0.28)';
+      overlay.querySelector('div').style.transform = 'scale(1)';
+    });
+    videoWrap.addEventListener('click', () => window.open(shortUrl, '_blank'));
+
+    // remove sound button (no longer needed)
+    const sBtn = document.getElementById('soundBtn');
+    if (sBtn) sBtn.style.display = 'none';
+
+    /* ── Sound toggle disabled (thumbnail mode) ──── */
+
+    /* ── Header sticky ───────────────────────────────── */
+    const header = document.getElementById('header');
+    function onScroll() {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* ── Burger ──────────────────────────────────────── */
+    const burger = document.getElementById('burger');
+    const nav    = document.getElementById('nav');
+    burger.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }));
+
+    /* ── Reveal on scroll ────────────────────────────── */
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    /* ── Form ────────────────────────────────────────── */
+    const form    = document.getElementById('contact-form');
+    const success = document.getElementById('form-success');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      // fallback: mailto
+      const subject = encodeURIComponent('Nouveau projet — ' + (data.get('name') || 'Contact'));
+      const body    = encodeURIComponent(
+        'Nom : ' + data.get('name') + '\n' +
+        'Email : ' + data.get('email') + '\n' +
+        'Lien : ' + data.get('link') + '\n\n' +
+        data.get('message')
+      );
+      window.location.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + subject + '&body=' + body;
+      form.reset();
+      success.style.display = 'block';
+      setTimeout(() => success.style.display = 'none', 6000);
+    });
+
+  })();
+  </script>
+</body>
+</html>
